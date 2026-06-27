@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#8C271E"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#F2ECE4" stroke-width="2"/>
+  <text x="32" y="46"
+        font-family="'Bricolage Grotesque',system-ui,sans-serif"
+        font-size="42"
+        font-weight="800"
+        font-style="italic"
+        fill="#F2ECE4"
+        text-anchor="middle">S</text>
+  <rect x="6" y="58" width="52" height="2" fill="#C4862B"/>
+</svg>
