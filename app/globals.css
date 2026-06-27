@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* ============================================================
+   STANG'S — DESIGN SYSTEM ("Smoked & Cured")
+   Reject the AI slop: no gradients-as-content, no glassmorphism,
+   no pill buttons, no soft shadows. Sharp corners, hard borders,
+   editorial typography, real photography.
+   ============================================================ */
+@theme inline {
+  /* Palette */
+  --color-charred: #1A1918;       /* Primary text, borders */
+  --color-butcher: #F2ECE4;       /* Default page background */
+  --color-oxblood: #8C271E;       /* Signature accent red */
+  --color-oxblood-deep: #6E1F18;  /* Hover for oxblood */
+  --color-stone: #C4862B;        /* Stoneground mustard yellow */
+  --color-stone-deep: #9D6A1F;    /* Hover for stone */
+  --color-parchment: #E3DCD3;     /* Alternate background */
+  --color-deep: #131211;          /* Dark sections */
+
+  /* Type */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii — keep tight and BRUTAL. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Spacing scale uses Tailwind defaults */
+  --shadow-ticket: 4px 4px 0 0 var(--color-charred);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-butcher);
+  color: var(--color-charred);
+  font-family: var(--font-serif);
+  font-feature-settings: "ss01", "ss02", "kern";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection: mustard on charred */
+::selection {
+  background: var(--color-stone);
+  color: var(--color-charred);
+}
+
+/* Scrollbar — slim and on-brand */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-parchment);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-charred);
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01";
+}
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Editorial display tuning: tighter tracking at large size */
+.display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+.display-loose {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Tracked out uppercase labels */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Drop-cap for editorial excerpts */
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 5.5rem;
+  line-height: 0.85;
+  padding-right: 0.6rem;
+  padding-top: 0.4rem;
+  color: var(--color-oxblood);
+  font-weight: 700;
+}
+
+/* ============================================================
+   BORDERS / DELI-TICKET
+   ============================================================ */
+.ticket {
+  border: 1px solid var(--color-charred);
+}
+.ticket-top {
+  border-top: 1px solid var(--color-charred);
+}
+.ticket-bottom {
+  border-bottom: 1px solid var(--color-charred);
+}
+
+/* ============================================================
+   BUTTONS — sharp rectangles, no pills, no shadows
+   ============================================================ */
+.btn-sharp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid var(--color-charred);
+  background: transparent;
+  color: var(--color-charred);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease;
+  position: relative;
+  cursor: pointer;
+}
+.btn-sharp:hover {
+  background: var(--color-charred);
+  color: var(--color-butcher);
+}
+.btn-sharp.btn-solid {
+  background: var(--color-charred);
+  color: var(--color-butcher);
+}
+.btn-sharp.btn-solid:hover {
+  background: var(--color-oxblood);
+  border-color: var(--color-oxblood);
+  color: var(--color-butcher);
+}
+.btn-sharp.btn-oxblood {
+  background: var(--color-oxblood);
+  color: var(--color-butcher);
+  border-color: var(--color-oxblood);
+}
+.btn-sharp.btn-oxblood:hover {
+  background: var(--color-charred);
+  border-color: var(--color-charred);
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee-track {
+  display: flex;
+  gap: 56px;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   GRAIN OVERLAY — printed paper texture
+   ============================================================ */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ============================================================
+   SECTION DIVIDERS / RULES
+   ============================================================ */
+.rule {
+  height: 1px;
+  background: var(--color-charred);
+  width: 100%;
+}
+.rule-vertical {
+  width: 1px;
+  background: var(--color-charred);
+}
+
+/* Image hover split (used in menu): two-tone reveal */
+.halftone {
+  filter: grayscale(60%) contrast(1.05);
+}
+
+/* Container — strict editorial max width */
+.container-editorial {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 768px) {
+  .container-editorial {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* ============================================================
+   FOCUS
+   ============================================================ */
+*:focus-visible {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   ENTRANCE HELPERS
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.fade-up { animation: fade-up 0.7s ease both; }
+
+/* Image caption-style on hover */
+.caption-reveal img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.caption-reveal:hover img {
+  transform: scale(1.04);
+}
+
+/* Number kerning for editorial scale */
+.display-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+}

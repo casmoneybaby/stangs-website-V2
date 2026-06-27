@@ -1,0 +1,69 @@
+{
+  "name": "stangs-website-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editorial, brutalist redesign of the Stang's Hot Dogs & Sausages (Corte Madera, CA) marketing site — Next.js 15 + Tailwind v4 with a 'Smoked & Cured' palette and deli-ticket grid.",
+  "license": "MIT",
+  "author": {
+    "name": "Oliver Raggio",
+    "email": "toliverraggio@gmail.com",
+    "url": "https://github.com/casmoneybaby"
+  },
+  "homepage": "https://casmoneybaby.github.io/stangs-website-V2/",
+  "bugs": {
+    "url": "https://github.com/casmoneybaby/stangs-website-V2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/casmoneybaby/stangs-website-V2.git"
+  },
+  "keywords": [
+    "nextjs",
+    "next-js",
+    "tailwindcss",
+    "tailwind-css-v4",
+    "typescript",
+    "framer-motion",
+    "static-export",
+    "editorial",
+    "brutalist",
+    "deli-ticket",
+    "restaurant",
+    "food",
+    "hot-dogs",
+    "smokehouse",
+    "corte-madera",
+    "marin-county",
+    "marketing-site"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "serve": "npx --yes serve out -l 3000 --no-clipboard",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .next out",
+    "preflight": "npm run lint && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.460.0",
+    "next": "^15.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
